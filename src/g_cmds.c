@@ -155,6 +155,8 @@ SelectPrevItem(const gclient_t *cl, int itflags)
 		int index;
 
 		index = (si + itemlist_len - i) % itemlist_len;
+		if (index < 0)
+			continue; // nothing was selected (-1), and all of the items were gone through
 
 		if (!cl->pers.inventory[index])
 		{
