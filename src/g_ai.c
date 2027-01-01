@@ -402,7 +402,8 @@ HuntTarget(edict_t *self)
 	}
 	else
 	{
-		self->monsterinfo.run(self);
+		if (self->monsterinfo.run)	/* (a turret's driver has no legs) */
+			self->monsterinfo.run(self);
 	}
 
 	if(visible(self, self->enemy))
@@ -478,7 +479,8 @@ FoundTarget(edict_t *self)
 	self->goalentity = self->movetarget = combatpoint;
 
 	/* run for it */
-	self->monsterinfo.run(self);
+	if (self->monsterinfo.run)
+		self->monsterinfo.run(self);
 }
 
 /*
